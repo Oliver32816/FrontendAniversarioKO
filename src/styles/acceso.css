@@ -30,3 +30,8 @@
   .acceso-capitan .personaje { width: 132px; }
   .acceso-capitan .globo { font-size: 18px; padding: 12px 16px; border-radius: 24px 24px 24px 0; border-width: 4px; }
 }
+
+.acceso-o { display: flex; align-items: center; gap: 12px; margin: 20px 0 10px; line-height: 1; }
+.acceso-o::before, .acceso-o::after { content: ''; flex: 1; border-top: 3px dashed #a8782a; }
+.boton-google { background: var(--papel); font: 700 21px/1.2 var(--charla); letter-spacing: 0; padding: 13px 10px; }
+.acceso-google .acceso-nota { margin-top: 14px; }
