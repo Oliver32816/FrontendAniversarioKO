@@ -2,7 +2,8 @@
 .ancho { position: relative; width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
 
 /* Portada */
-.portada { position: relative; background: var(--cielo); padding-top: 36px; }
+.portada { position: relative; background: #2f8fe0; }
+.portada-cielo { position: relative; overflow: hidden; background: var(--cielo); padding: 36px 0 64px; }
 .portada-salir { position: absolute; z-index: 3; top: 16px; right: 16px; }
 .portada-centro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: center; gap: 12px 24px; }
 .portada h1 { font: 400 clamp(68px, 10.4vw, 142px)/1 var(--grito); letter-spacing: 2px; color: var(--sol); -webkit-text-stroke: clamp(10px, 1.2vw, 15px) var(--tinta); paint-order: stroke fill; rotate: -3deg; }
@@ -10,7 +11,10 @@
 .portada h1 strong { display: block; color: #f23a34; font-weight: 400; line-height: 1.12; }
 .portada .globo { margin-top: 30px; max-width: 460px; font-size: 21px; }
 .portada .boton-voz { margin: 18px 0 22px; }
-.portada .contador { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 540px; }
+/* El contador flota en su propia franja de agua, entre el barco y las olas */
+.balsa { max-width: 860px; margin-top: 14px; margin-bottom: 40px; text-align: center; animation: flotar 5s ease-in-out infinite; }
+.balsa p { width: max-content; max-width: 100%; margin: 0 auto 14px; background: var(--papel); border: 5px solid var(--tinta); border-radius: 999px; padding: 9px 26px 7px; font: 400 26px/1.1 var(--grito); letter-spacing: 1px; }
+.balsa .contador { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .contador-madera div { background: #b5662f; }
 .contador-madera div:nth-child(odd) { rotate: -2deg; }
 .contador-madera div:nth-child(even) { rotate: 2deg; }
@@ -126,13 +130,14 @@
 
 @keyframes sol { to { transform: rotate(360deg); } }
 @keyframes mecer { 0%, 100% { transform: rotate(-2.4deg) translateY(4px); } 50% { transform: rotate(2.6deg) translateY(-12px); } }
+@keyframes flotar { 50% { transform: translateY(-8px); } }
 @keyframes cinta { to { transform: translateX(-50%); } }
 @keyframes relampago { 0%, 88%, 92%, 100% { opacity: 0; } 90%, 94% { opacity: .55; } }
 @keyframes abrir { from { transform: scale(.8) rotate(-3deg); opacity: 0; } }
 @keyframes frase { 0% { transform: translate(-50%, 0) scale(.4) rotate(-6deg); opacity: 0; } 14% { transform: translate(-50%, -20px) scale(1.1) rotate(-3deg); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%, -110px) rotate(-3deg); opacity: 0; } }
 
 @media (max-width: 860px) {
-  .portada .contador { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .balsa .contador { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tesoro, .mares { grid-template-columns: minmax(0, 1fr); }
   .tesoro-guia, .retrato { width: min(100%, 360px); margin: 0 auto; }
   .tesoro-guia { width: 270px; margin-bottom: -14px; }

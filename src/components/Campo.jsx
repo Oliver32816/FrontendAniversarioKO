@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import '../styles/campo.css';
 
 export default function Campo({ etiqueta, error, ayuda, tipo = 'text', ...resto }) {
   const id = useId();

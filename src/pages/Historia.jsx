@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Aviso from '../components/Aviso.jsx';
+import BotonMusica from '../components/BotonMusica.jsx';
 import BotonVoz from '../components/BotonVoz.jsx';
 import CapitanOli from '../components/CapitanOli.jsx';
 import Capitulo from '../components/Capitulo.jsx';
@@ -47,31 +48,36 @@ export default function Historia() {
 
   if (error) return <Aviso texto={error} alReintentar={reintentar} />;
   if (!contenido) return <Aviso texto="Levando anclas…" />;
-  const { historia: h, carta, fotos, pdf, desde, visitas } = contenido;
+  const { historia: h, carta, fotos, pdf, desde, visitas, musica } = contenido;
   if (!h) return <Aviso texto="La historia todavía no llega al barco." alReintentar={reintentar} />;
 
   return (
     <FrasesAlTocar frases={h.frases}>
       <main>
         <header className="portada">
-          <CieloDeDia />
-          <div className="portada-salir"><BotonSalir>Salir</BotonSalir></div>
-          <div className="ancho portada-centro">
-            <div className="portada-texto">
-              <h1>{h.portada.nombre} <span>{h.portada.linea}</span><strong>{h.portada.remate}</strong></h1>
-              <p className="globo">{h.portada.texto}</p>
-              <BotonVoz frase="portada" voz={voz} capitulo="portada" />
-              <Contador desde={desde} />
-            </div>
-            <div className="barco">
-              <div className="barco-mece">
-                <BarcoFondo />
-                <div className="barco-oli"><CapitanOli estado="saludo" vista="20 0 424 520" /></div>
-                <div className="barco-karlita"><NavegantaKarlita vista="30 10 340 500" /></div>
-                <BarcoFrente />
+          <div className="portada-cielo">
+            <CieloDeDia />
+            <div className="portada-salir"><BotonSalir>Salir</BotonSalir></div>
+            <div className="ancho portada-centro">
+              <div className="portada-texto">
+                <h1>{h.portada.nombre} <span>{h.portada.linea}</span><strong>{h.portada.remate}</strong></h1>
+                <p className="globo">{h.portada.texto}</p>
+                <BotonVoz frase="portada" voz={voz} capitulo="portada" />
+              </div>
+              <div className="barco">
+                <div className="barco-mece">
+                  <BarcoFondo />
+                  <div className="barco-oli"><CapitanOli estado="saludo" vista="20 0 424 520" /></div>
+                  <div className="barco-karlita"><NavegantaKarlita vista="30 10 340 500" /></div>
+                  <BarcoFrente />
+                </div>
               </div>
             </div>
           </div>
+          <section className="ancho balsa" aria-label="Tiempo juntos">
+            <p>Llevamos navegando juntos</p>
+            <Contador desde={desde} />
+          </section>
           <Olas />
         </header>
 
@@ -148,6 +154,7 @@ export default function Historia() {
           </div>
         </footer>
       </main>
+      <BotonMusica url={musica} flotante />
     </FrasesAlTocar>
   );
 }

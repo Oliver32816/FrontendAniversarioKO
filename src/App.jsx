@@ -15,7 +15,7 @@ const Bitacora = lazy(() => import('./pages/Bitacora.jsx'));
 function Privada({ children, soloAdmin = false }) {
   const { usuario } = useSesion();
   if (!usuario) return <Navigate to="/entrar" replace />;
-  if (soloAdmin && usuario.rol !== 'admin') return <Navigate to="/" replace />;
+  if (soloAdmin && usuario.rol === 'usuario') return <Navigate to="/" replace />;
   return children;
 }
 

@@ -1,5 +1,7 @@
+import { motorDeAudio } from './audio.js';
+import { bajarPorVoz } from './musica.js';
+
 /** Voz del capitán: reproduce una frase del servidor y avisa la forma de la boca en cada momento. */
-let contexto = null;
 let actual = null;
 let turno = 0;
 const listas = new Map();
@@ -7,7 +9,7 @@ const listas = new Map();
 async function cargar(id) {
   const r = await fetch(`/api/archivos/audios/${id}.mp3`, { credentials: 'same-origin' });
   if (!r.ok) throw new Error(`No se pudo cargar la voz: ${id}`);
-  return contexto.decodeAudioData(await r.arrayBuffer());
+  return motorDeAudio().decodeAudioData(await r.arrayBuffer());
 }
 
 function obtener(id) {
@@ -46,10 +48,9 @@ export function callar() {
 export async function decir(id, { alMover, alTerminar } = {}) {
   callar();
   const mio = turno;
-  const terminar = () => { alMover?.(null); alTerminar?.(); };
+  const terminar = () => { bajarPorVoz(false); alMover?.(null); alTerminar?.(); };
   try {
-    contexto ??= new AudioContext();
-    if (contexto.state === 'suspended') await contexto.resume();
+    const contexto = motorDeAudio();
     const audio = await obtener(id);
     if (mio !== turno) return terminar();
 
@@ -69,6 +70,7 @@ export async function decir(id, { alMover, alTerminar } = {}) {
       actual = null;
       terminar();
     };
+    bajarPorVoz(true);
     fuente.start();
   } catch (e) {
     console.warn(e.message);

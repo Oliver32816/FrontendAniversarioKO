@@ -1,5 +1,5 @@
 .noche, .cielo { position: absolute; inset: 0; width: 100%; height: 100%; }
-.olas { position: relative; display: block; width: 100%; height: 150px; margin-top: -24px; }
+.olas { position: relative; display: block; width: 100%; height: 150px; }
 .barco-capa { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mapa-dibujo { display: block; width: 100%; }
 .corazones { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

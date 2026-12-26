@@ -41,5 +41,9 @@ export const api = {
   cerrarCofre: () => pedir('/cofre/cerrar', { metodo: 'POST' }),
   contenido: () => pedir('/contenido'),
   accesos: (filtros = {}) => pedir(`/admin/accesos?${new URLSearchParams(filtros)}`),
+  usuarios: () => pedir('/admin/usuarios'),
+  editarUsuario: (id, datos) => pedir(`/admin/usuarios/${id}`, { metodo: 'PATCH', datos }),
+  cambiarRol: (id, rol) => pedir(`/admin/usuarios/${id}/rol`, { metodo: 'PUT', datos: { rol } }),
+  eliminarUsuario: (id) => pedir(`/admin/usuarios/${id}`, { metodo: 'DELETE' }),
   resumen: () => pedir('/admin/resumen'),
 };

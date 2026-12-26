@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Aviso from '../components/Aviso.jsx';
+import BotonMusica from '../components/BotonMusica.jsx';
 import Resaltado from '../components/Resaltado.jsx';
 import { useContenido } from '../hooks/useContenido.js';
 import '../styles/carta.css';
@@ -26,6 +27,7 @@ export default function Carta() {
         <footer><p>{carta.despedida}</p><p className="firma">{carta.firma}<strong>{carta.nombreFirma}</strong></p><p>{carta.posfirma}</p></footer>
       </article>
       <Link className="boton" to="/historia">Volver al barco</Link>
+      <BotonMusica url={contenido.musica} flotante />
     </main>
   );
 }

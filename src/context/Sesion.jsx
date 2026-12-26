@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { recordarSalida } from '../lib/google.js';
+import { quitarMusica } from '../lib/musica.js';
 import { api, SESION_VENCIDA } from '../services/api.js';
 
 const Contexto = createContext(null);
@@ -21,7 +22,7 @@ export function ProveedorSesion({ children }) {
 
   useEffect(() => {
     revisar();
-    const vencida = () => setUsuario(null);
+    const vencida = () => { quitarMusica(); setUsuario(null); };
     window.addEventListener(SESION_VENCIDA, vencida);
     return () => window.removeEventListener(SESION_VENCIDA, vencida);
   }, [revisar]);
@@ -37,7 +38,7 @@ export function ProveedorSesion({ children }) {
       setUsuario(quien);
     },
     registrar: async (datos) => setUsuario((await api.registrar(datos)).usuario),
-    salir: async () => { await api.salir(); recordarSalida(true); setUsuario(null); },
+    salir: async () => { await api.salir(); quitarMusica(); recordarSalida(true); setUsuario(null); },
   }), [usuario, estado, revisar]);
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

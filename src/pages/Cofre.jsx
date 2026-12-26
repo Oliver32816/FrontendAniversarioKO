@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import BotonMusica from '../components/BotonMusica.jsx';
 import CapitanOli from '../components/CapitanOli.jsx';
 import Cofre3D from '../components/Cofre3D.jsx';
 import Contador from '../components/Contador.jsx';
@@ -8,6 +9,7 @@ import Icono from '../components/Icono.jsx';
 import { useSesion } from '../context/Sesion.jsx';
 import { useEspera } from '../hooks/useEspera.js';
 import { useVoz } from '../hooks/useVoz.js';
+import { quitarMusica } from '../lib/musica.js';
 import { api } from '../services/api.js';
 import '../styles/cofre.css';
 
@@ -27,7 +29,7 @@ export default function Cofre() {
   const [frase, setFrase] = useState('saludo');
   const [paso, setPaso] = useState('cerrado'); // cerrado | revisando | abriendo | abierto
   const [aviso, setAviso] = useState(null);
-  const [desde, setDesde] = useState(null);
+  const [contenido, setContenido] = useState(null);
   const [conVoz, setConVoz] = useState(true);
   const [restan, esperar] = useEspera();
   const { boca, hablar, callar } = useVoz();
@@ -43,7 +45,7 @@ export default function Cofre() {
       setPaso('abriendo');
       decir('llave');
       cofre.current.abrir();
-      setDesde((await api.contenido().catch(() => null))?.desde ?? null);
+      setContenido(await api.contenido().catch(() => null));
     } catch (e) {
       setPaso('cerrado');
       cofre.current?.error();
@@ -66,6 +68,8 @@ export default function Cofre() {
     cofre.current?.toque();
     if (nueva.length === 6) revisar(nueva);
   }
+
+  useEffect(() => quitarMusica(), []); // con el cofre cerrado no hay música
 
   // También se puede escribir con el teclado
   const pulsarActual = useRef(pulsar);
@@ -90,7 +94,8 @@ export default function Cofre() {
       {paso === 'abierto' && <div className="cofre-rayos" aria-hidden="true"><div /></div>}
 
       <nav className="barra" aria-label="Opciones">
-        {usuario.rol === 'admin' && <Link className="chip" to="/bitacora"><Icono nombre="bitacora" /><span>Bitácora</span></Link>}
+        {usuario.rol !== 'usuario' && <Link className="chip" to="/bitacora"><Icono nombre="bitacora" /><span>Bitácora</span></Link>}
+        <BotonMusica url={contenido?.musica} />
         <button type="button" className="chip" aria-pressed={conVoz} onClick={() => { if (conVoz) callar(); setConVoz(!conVoz); }}>
           <Icono nombre={conVoz ? 'voz' : 'silencio'} /><span>{conVoz ? 'Voz sí' : 'Voz no'}</span>
         </button>
@@ -120,10 +125,10 @@ export default function Cofre() {
         ) : (
           <section className="bienvenida">
             <h1 className="titulo">¡Bienvenida, Karlita!<span>Feliz aniversario</span></h1>
-            {desde && (
+            {contenido && (
               <div className="pergamino">
                 <p>Llevamos navegando juntos:</p>
-                <Contador desde={desde} tipo="rojo" />
+                <Contador desde={contenido.desde} tipo="rojo" />
               </div>
             )}
             <button type="button" className="boton boton-grande" onClick={() => navegar('/historia')}>¡A zarpar!</button>

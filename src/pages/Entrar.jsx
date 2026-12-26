@@ -40,7 +40,7 @@ export default function Entrar() {
         <button type="submit" className="boton boton-ancho" disabled={enviando || restan > 0}>{enviando ? 'Subiendo…' : 'Entrar'}</button>
       </form>
       <EntrarConGoogle solo alFallar={setError} />
-      <p className="acceso-otro">¿Te invitaron? <Link to="/registro">Únete a la tripulación</Link></p>
+      <p className="acceso-otro">¿Aún no tienes cuenta? <Link to="/registro">Únete a la tripulación</Link></p>
     </Acceso>
   );
 }
