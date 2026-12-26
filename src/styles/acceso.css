@@ -33,6 +33,7 @@
 
 .acceso-o { display: flex; align-items: center; gap: 12px; margin: 20px 0 10px; line-height: 1; }
 .acceso-o::before, .acceso-o::after { content: ''; flex: 1; border-top: 3px dashed #a8782a; }
-.acceso-google[hidden] { display: none; }
+.acceso-google-boton[hidden] { display: none; }
+.google-espera { display: block; width: 100%; height: 42px; background: #fff; color: #5f5a52; border: 1px solid #b9b2a4; border-radius: 999px; font-size: 17px; }
 .acceso-google-boton { display: flex; justify-content: center; min-height: 44px; color-scheme: light; }
 .acceso-google .acceso-nota { margin-top: 14px; }

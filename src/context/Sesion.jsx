@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { recordarSalida } from '../lib/google.js';
 import { api, SESION_VENCIDA } from '../services/api.js';
 
 const Contexto = createContext(null);
@@ -30,9 +31,13 @@ export function ProveedorSesion({ children }) {
     estado,
     revisar,
     entrar: async (datos) => setUsuario((await api.entrar(datos)).usuario),
-    entrarConGoogle: async (credencial) => setUsuario((await api.entrarConGoogle(credencial)).usuario),
+    entrarConGoogle: async (credencial) => {
+      const { usuario: quien } = await api.entrarConGoogle(credencial);
+      recordarSalida(false);
+      setUsuario(quien);
+    },
     registrar: async (datos) => setUsuario((await api.registrar(datos)).usuario),
-    salir: async () => { await api.salir(); setUsuario(null); },
+    salir: async () => { await api.salir(); recordarSalida(true); setUsuario(null); },
   }), [usuario, estado, revisar]);
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

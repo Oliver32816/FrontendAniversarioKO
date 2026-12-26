@@ -39,7 +39,7 @@ export default function Entrar() {
         <Campo etiqueta="Contraseña" name="clave" tipo="password" autoComplete="current-password" value={datos.clave} onChange={cambiar} error={error?.campos?.clave} />
         <button type="submit" className="boton boton-ancho" disabled={enviando || restan > 0}>{enviando ? 'Subiendo…' : 'Entrar'}</button>
       </form>
-      <EntrarConGoogle alFallar={setError} />
+      <EntrarConGoogle solo alFallar={setError} />
       <p className="acceso-otro">¿Te invitaron? <Link to="/registro">Únete a la tripulación</Link></p>
     </Acceso>
   );
