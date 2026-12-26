@@ -1,0 +1,4 @@
+.contador { display: grid; gap: 8px; }
+.contador div { display: flex; flex-direction: column; border: 5px solid var(--tinta); border-radius: 8px; color: var(--papel); text-align: center; padding: 8px 2px 5px; }
+.contador dd { font: 400 clamp(36px, 4vw, 50px)/1 var(--grito); font-variant-numeric: tabular-nums; }
+.contador dt { font-size: 16px; line-height: 1.3; }

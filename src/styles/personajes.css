@@ -1,0 +1,36 @@
+.personaje { display: block; width: 100%; height: auto; overflow: hidden; }
+
+/* Movimiento de los personajes. Cada pieza gira desde su articulación. */
+.ol .v{display:none}
+.ol[data-boca="sonrisa"] .b-sonrisa,.ol[data-boca="a"] .b-a,.ol[data-boca="e"] .b-e,.ol[data-boca="o"] .b-o,.ol[data-boca="risa"] .b-risa,.ol[data-boca="triste"] .b-triste,.ol[data-ojos="abiertos"] .o-abiertos,.ol[data-ojos="felices"] .o-felices,.ol[data-ojos="cerrados"] .o-cerrados,.ol[data-brazo="saluda"] .r-saluda,.ol[data-brazo="cadera"] .r-cadera{display:inline}
+.ol[data-vivo="si"] .a-todo{animation:ol-r 3.2s ease-in-out infinite;transform-origin:210px 800px}
+.ol[data-vivo="si"] .a-cab{animation:ol-c 5s ease-in-out infinite;transform-origin:210px 300px}
+.ol[data-vivo="si"] .r-saluda{animation:ol-s 1.1s ease-in-out infinite;transform-origin:296px 338px}
+.ol[data-vivo="si"] .a-fal{animation:ol-f 2.6s ease-in-out infinite;transform-origin:210px 480px}
+.ol[data-vivo="si"] .a-plu{animation:ol-p 1.9s ease-in-out infinite;transform-origin:292px 118px}
+.ol[data-vivo="si"] .a-par{animation:ol-o 4.3s infinite;transform-origin:210px 212px}
+.ol[data-vivo="si"][data-voz="no"] .b-a{animation:ol-b .3s ease-in-out infinite;transform-origin:212px 252px}
+@keyframes ol-r{50%{transform:scale(1.008,.99)}}
+@keyframes ol-c{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.2deg)}}
+@keyframes ol-s{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes ol-f{0%,100%{transform:skewX(-2deg)}50%{transform:skewX(3deg)}}
+@keyframes ol-p{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes ol-o{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.07)}}
+@keyframes ol-b{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ol *{animation:none!important}}
+
+.ka .v{display:none}
+.ka[data-boca="sonrisa"] .b-sonrisa,.ka[data-boca="a"] .b-a,.ka[data-boca="risa"] .b-risa,.ka[data-ojos="abiertos"] .o-abiertos,.ka[data-ojos="felices"] .o-felices{display:inline}
+.ka[data-vivo="si"] .a-todo{animation:ka-r 3.6s ease-in-out infinite;transform-origin:200px 760px}
+.ka[data-vivo="si"] .a-cab{animation:ka-c 5.6s ease-in-out infinite;transform-origin:200px 290px}
+.ka[data-vivo="si"] .a-pelo{animation:ka-p 2.8s ease-in-out infinite;transform-origin:200px 150px}
+.ka[data-vivo="si"] .a-pan{animation:ka-p 1.7s ease-in-out infinite;transform-origin:226px 318px}
+.ka[data-vivo="si"] .a-par{animation:ka-o 4.9s infinite;transform-origin:200px 212px}
+.ka[data-vivo="si"] .b-a{animation:ka-b .3s ease-in-out infinite;transform-origin:200px 250px}
+@keyframes ka-r{50%{transform:scale(1.008,.99)}}
+@keyframes ka-c{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2deg)}}
+@keyframes ka-p{0%,100%{transform:skewX(-2.5deg)}50%{transform:skewX(4deg)}}
+@keyframes ka-o{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.07)}}
+@keyframes ka-b{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.ka *{animation:none!important}}
+

@@ -6,14 +6,18 @@ React 19 + Vite. Repositorio independiente: solo consume la API del backend en `
 frontend/
 ├─ src/
 │  ├─ pages/      una por pantalla
+│  ├─ components/ piezas reutilizables y escenas dibujadas
+│  ├─ context/    sesión del usuario
+│  ├─ hooks/      voz, contenido y esperas
+│  ├─ lib/        cofre 3D, voz y cálculo del tiempo
+│  ├─ assets/     dibujo del cofre para equipos sin 3D
 │  ├─ services/   comunicación con la API
 │  ├─ styles/     estilos
 │  ├─ App.jsx     direcciones
 │  └─ main.jsx    entrada
 ├─ public/        icono
 ├─ servidor.js    entrega la página compilada
-├─ ecosystem.config.cjs   PM2
-└─ docs/diseno/   diseño aprobado, solo de consulta
+└─ ecosystem.config.cjs   PM2
 ```
 
 ## Cómo se consume la API
@@ -24,7 +28,7 @@ El código llama a `/api/...` sin escribir el servidor. El navegador completa la
 /api/auth/entrar  →  https://olo.tail0de9ec.ts.net:10000/api/auth/entrar
 ```
 
-Todas las llamadas están en `src/services/api.js`.
+Todas las llamadas están en `src/services/api.js`. Los textos personales, las fotos, los audios y los PDF llegan de la API: no están en este repositorio.
 
 ## Desarrollo
 

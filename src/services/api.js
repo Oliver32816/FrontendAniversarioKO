@@ -1,6 +1,9 @@
+/** Se avisa a la aplicación cuando la sesión venció, para volver a la entrada. */
+export const SESION_VENCIDA = 'aniversario:sesion-vencida';
+
 /** Error de la API con su código, para decidir qué mostrar. */
 export class ErrorApi extends Error {
-  constructor(estado, { codigo = 'SIN_CONEXION', mensaje = 'No se pudo conectar con el servidor.', ...extra } = {}) {
+  constructor(estado, { codigo = 'SIN_CONEXION', mensaje = 'No se pudo conectar con el servidor. Revisa tu internet.', ...extra } = {}) {
     super(mensaje);
     Object.assign(this, { estado, codigo, ...extra });
   }
@@ -19,12 +22,15 @@ async function pedir(ruta, { metodo = 'GET', datos } = {}) {
     throw new ErrorApi(0);
   }
   const cuerpo = respuesta.status === 204 ? null : await respuesta.json().catch(() => null);
-  if (!respuesta.ok) throw new ErrorApi(respuesta.status, cuerpo?.error);
+  if (!respuesta.ok) {
+    const error = new ErrorApi(respuesta.status, cuerpo?.error);
+    if (error.codigo === 'SIN_SESION') window.dispatchEvent(new Event(SESION_VENCIDA));
+    throw error;
+  }
   return cuerpo;
 }
 
 export const api = {
-  salud: () => pedir('/salud'),
   registrar: (datos) => pedir('/auth/registro', { metodo: 'POST', datos }),
   entrar: (datos) => pedir('/auth/entrar', { metodo: 'POST', datos }),
   yo: () => pedir('/auth/yo'),

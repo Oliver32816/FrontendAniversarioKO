@@ -13,10 +13,15 @@
     "lint": "oxlint src"
   },
   "dependencies": {
+    "@fontsource/bangers": "^6.0.0",
+    "@fontsource/comic-neue": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
-    "sirv": "^3.0.2"
+    "sirv": "^3.0.2",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.4.0",

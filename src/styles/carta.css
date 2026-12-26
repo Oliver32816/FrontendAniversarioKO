@@ -1,0 +1,16 @@
+.carta { min-height: 100svh; display: grid; justify-items: center; gap: 48px; padding: 78px 26px 60px; background: #1a3a5c; }
+.carta article { position: relative; width: 100%; max-width: 760px; background: var(--pergamino); border: 6px solid var(--tinta); border-radius: 8px; outline: 5px solid #d4a843; padding: clamp(56px, 8vw, 76px) clamp(22px, 7vw, 64px) 44px; font-size: 20px; line-height: 1.65; }
+.carta article > p { margin-bottom: 24px; }
+.carta-emblema { position: absolute; top: -52px; left: 50%; width: 104px; translate: -50%; }
+.carta header { text-align: center; border-bottom: 4px dashed #a8782a; padding-bottom: 18px; margin-bottom: 26px; }
+.carta header p { color: #8e1218; }
+.carta h1 { font: 400 clamp(64px, 14vw, 104px)/1.05 var(--grito); letter-spacing: 2px; }
+.carta-saludo { font-size: 24px; color: #8e1218; }
+.carta strong { color: #8e1218; }
+.poema { background: #fff6e4; border: 4px solid var(--tinta); padding: 20px 22px; margin: 0 0 26px; }
+.poema h2 { font: 400 28px/1.1 var(--grito); letter-spacing: 1px; margin-bottom: 10px; }
+.poema .linea + .linea { margin-top: 6px; }
+.carta .linea { display: block; }
+.carta footer { margin-top: 34px; text-align: right; }
+.carta .firma { font: 400 clamp(30px, 6vw, 42px)/1.15 var(--grito); color: #8e1218; margin: 8px 0; }
+.carta .firma strong { display: block; font-weight: 400; font-size: 1.5em; }
