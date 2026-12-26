@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carta de cumpleaños para Karlita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@600;700&display=swap">
+<style>body{margin:0;background:#1a3a5c}</style>
+</helmet>
+<div class="fondo"><style>
+  .fondo {
+    --gold: #d4a843;
+    --gold-light: #f0c96e;
+    --red: #c0392b;
+    --red-dark: #8b1a1a;
+    --cream: #fdf6e3;
+    --ink: #2c1a0e;
+    --ocean: #1a3a5c;
+    --ocean-light: #2d6a8f;
+    --parchment: #f5e6c8;
+  }
+
+  .fondo *, .fondo { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .fondo {
+    background: var(--ocean);
+    background-image:
+      radial-gradient(ellipse at 20% 80%, #0d2640 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, #1a4a6b 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60'%3E%3Cpath d='M0 40 Q25 20 50 40 Q75 60 100 40' fill='none' stroke='%23ffffff08' stroke-width='2'/%3E%3Cpath d='M0 50 Q25 30 50 50 Q75 70 100 50' fill='none' stroke='%23ffffff05' stroke-width='1.5'/%3E%3C/svg%3E");
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 20px 90px; position: relative; overflow: hidden;
+    font-family: 'Lora', serif;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .particle {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(2200px) rotate(0deg); }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-50px) rotate(360deg); }
+  }
+
+  /* Letter container */
+  .letter-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    width: 100%;
+  }
+
+  /* Skull header */
+  .jolly-roger {
+    text-align: center;
+    margin-bottom: -20px;
+    position: relative;
+    z-index: 2;
+    animation: fadeDown 1s ease both;
+  }
+
+  .jolly-roger svg {
+    width: 90px;
+    filter: drop-shadow(0 4px 20px rgba(212,168,67,0.6));
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 4px 20px rgba(212,168,67,0.6)); }
+    50% { filter: drop-shadow(0 4px 30px rgba(212,168,67,1)); }
+  }
+
+  /* Main letter card */
+  .letter {
+    background: var(--parchment);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    border-radius: 4px;
+    padding: 60px 55px;
+    position: relative;
+    box-shadow:
+      0 0 0 2px var(--gold),
+      0 0 0 8px var(--red-dark),
+      0 0 0 10px var(--gold),
+      0 25px 80px rgba(0,0,0,0.7);
+    animation: fadeUp 1.2s ease both 0.3s;
+  }
+
+  /* Corner ornaments */
+  .letter::before, .letter::after {
+    content: '';
+    position: absolute;
+    width: 50px; height: 50px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .letter::before {
+    top: 15px; left: 15px;
+    border-width: 2px 0 0 2px;
+  }
+  .letter::after {
+    bottom: 15px; right: 15px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .corner-br::before {
+    content: '';
+    position: absolute;
+    top: 15px; right: 15px;
+    width: 50px; height: 50px;
+    border: 2px solid var(--gold);
+    border-width: 2px 2px 0 0;
+    opacity: 0.6;
+  }
+  .corner-br::after {
+    content: '';
+    position: absolute;
+    bottom: 15px; left: 15px;
+    width: 50px; height: 50px;
+    border: 2px solid var(--gold);
+    border-width: 0 0 2px 2px;
+    opacity: 0.6;
+  }
+
+  /* Header */
+  .letter-header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .birthday-tag {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--red);
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+
+  .to-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 58px;
+    color: var(--ink);
+    line-height: 1;
+    text-shadow: 2px 2px 0 rgba(212,168,67,0.3);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-icon {
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  /* Body text */
+  .letter-body {
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  .saludo {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: var(--red-dark);
+  }
+
+  .paragraph {
+    font-size: 15.5px;
+    margin-bottom: 22px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Poetry stanzas */
+  .poem-section {
+    background: linear-gradient(135deg, rgba(192,57,43,0.06), rgba(212,168,67,0.08));
+    border-left: 3px solid var(--red);
+    border-radius: 0 6px 6px 0;
+    padding: 22px 25px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .poem-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  .poem-line {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--ink);
+    display: block;
+  }
+
+  .poem-section::after {
+    content: '"';
+    font-family: 'Cinzel Decorative', serif;
+    position: absolute;
+    bottom: -5px;
+    right: 15px;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.12;
+    line-height: 1;
+  }
+
+  /* Devil fruit highlight */
+  .highlight {
+    color: var(--red-dark);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  /* Closing signature */
+  .closing {
+    margin-top: 35px;
+    text-align: right;
+  }
+
+  .closing-text {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink);
+    opacity: 0.8;
+    margin-bottom: 5px;
+  }
+
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: var(--red-dark);
+    text-shadow: 1px 1px 0 rgba(212,168,67,0.3);
+  }
+
+  .signature-sub {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  /* Seal */
+  .seal {
+    position: absolute;
+    bottom: -30px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: var(--red-dark);
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    transform: rotate(-12deg);
+    animation: sealBounce 4s ease-in-out infinite;
+  }
+
+  @keyframes sealBounce {
+    0%, 100% { transform: rotate(-12deg) translateY(0); }
+    50% { transform: rotate(-12deg) translateY(-6px); }
+  }
+
+  .seal-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 7px;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .letter { padding: 45px 28px; }
+    .to-name { font-size: 44px; }
+    .paragraph { font-size: 14.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .fondo * { animation: none !important; } }
+</style><div class="particles" aria-hidden="true"><sc-for list="{{ flotan }}" as="f" hint-placeholder-count="10"><div class="particle" style="left: {{ f.x }}; font-size: {{ f.t }}; animation-duration: {{ f.d }}; animation-delay: {{ f.r }}">{{ f.e }}</div></sc-for></div><div class="letter-wrap">
+  <!-- Jolly Roger skull -->
+  <div class="jolly-roger">
+    <svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 74C14 50 4 32 14 16c9-13 29-9 36 8 7-17 27-21 36-8 10 16 0 34-36 58z" fill="#c0392b" stroke="#d4a843" stroke-width="6"></path><path d="M50 22v32M38 46c4 12 20 12 24 0M42 30h16" stroke="#fdf6e3" stroke-width="4" stroke-linecap="round" fill="none"></path></svg>
+  </div>
+
+  <!-- Main letter -->
+  <div class="letter corner-br">
+
+    <div class="letter-header">
+      <p class="birthday-tag">✦ Feliz Cumpleaños ✦</p>
+      <h1 class="to-name">Karlita</h1>
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-icon">⚓</span>
+        <div class="divider-line"></div>
+      </div>
+    </div>
+
+    <div class="letter-body">
+
+      <p class="saludo">Mi querida Karlita,</p>
+
+      <p class="paragraph">
+        Hoy que el sol cumple otro giro alrededor del mundo solo para celebrarte,
+        quiero hablarte con el corazón en la mano —sin miedo, como lo haría
+        alguien que ya encontró su <span class="highlight">One Piece</span>.
+        Y ese tesoro eres tú.
+      </p>
+
+      <div class="poem-section">
+        <p class="poem-title">⚓ Poema del Gran Navío</p>
+        <span class="poem-line">Zarpé sin saber a dónde me llevaba el viento,</span>
+        <span class="poem-line">navegando mares grises sin un puerto que llamar hogar.</span>
+        <span class="poem-line">Pero el día que te encontré, el océano entero</span>
+        <span class="poem-line">se tiñó del color más cálido que jamás vi brillar.</span>
+        <span class="poem-line">Eres mi isla, mi calma, mi Laugh Tale —</span>
+        <span class="poem-line">el lugar al que quiero llegar al final del mar.</span>
+      </div>
+
+      <p class="paragraph">
+        Dicen que la <span class="highlight">Gomu Gomu no Mi</span> le dio a Luffy
+        la capacidad de estirarse hasta donde fuera necesario para proteger
+        a quienes ama. Yo no comí ninguna fruta del diablo,
+        pero cuando estoy contigo descubro que el corazón también se estira:
+        que cabe más amor del que jamás creí posible.
+      </p>
+
+      <div class="poem-section">
+        <p class="poem-title">🏴‍☠️ Poema de la Tripulación</p>
+        <span class="poem-line">Como Zoro que nunca pierde el norte cuando más importa,</span>
+        <span class="poem-line">yo no me perderé en los mares de la vida mientras estés tú.</span>
+        <span class="poem-line">Como Nami que guía con su mapa al corazón,</span>
+        <span class="poem-line">tú trazas en mí un rumbo que no necesita brújula.</span>
+        <span class="poem-line">Somos la tripulación más extraña y hermosa del mundo,</span>
+        <span class="poem-line">y ningún Yonko podría separar lo que nos une.</span>
+      </div>
+
+      <p class="paragraph">
+        En el mundo de One Piece, el <span class="highlight">Haki de la Observación</span>
+        permite sentir el corazón de las personas más allá de lo visible.
+        No sé si lo tengo, pero sí sé que contigo aprendí a escuchar
+        lo que no se dice con palabras: tu risa guardada entre líneas,
+        tu fuerza disfrazada de calma, tu ternura que se cuela sin avisar.
+        Te veo, Karlita. Te veo de verdad.
+      </p>
+
+      <div class="poem-section">
+        <p class="poem-title">🌊 Poema del Año Nuevo del Alma</p>
+        <span class="poem-line">Que cada año sea un arco nuevo en tu historia,</span>
+        <span class="poem-line">lleno de aventuras que te hagan crecer y brillar.</span>
+        <span class="poem-line">Que los nakamas que te rodean te cuiden,</span>
+        <span class="poem-line">y que yo sea el más fiel de todos en tu andar.</span>
+        <span class="poem-line">Porque si hay algo que One Piece nos enseña,</span>
+        <span class="poem-line">es que los sueños más grandes merecen el más valiente corazón.</span>
+        <span class="poem-line">Y el tuyo, Karlita, es el más valiente que conozco.</span>
+      </div>
+
+      <p class="paragraph">
+        Quiero ser tu <span class="highlight">Nakama</span> de vida entera:
+        el que está cuando los mares están en calma y también
+        cuando se ponen bravos. El que dice «vamos» antes que «no puedo».
+        El que no necesita el One Piece porque ya tiene lo más valioso
+        del mundo en la persona que elige cada día.
+        Y yo te elijo a ti, siempre.
+      </p>
+
+      <p class="paragraph">
+        Hoy cumples un año más de ser exactamente tú,
+        y eso es el logro más grande que existe.
+        Que este día sea tan magnífico como tú lo mereces,
+        tan lleno de alegría como las aventuras de tu anime favorito,
+        y tan cálido como el amor que siento por ti.
+      </p>
+
+      <div class="closing">
+        <p class="closing-text">Con todo el amor de este lado del Gran Line,</p>
+        <p class="signature">Con amor, el amor de tu vida</p>
+        <p class="signature" style="font-size:52px; color: var(--red-dark);">Oli</p>
+        <p class="signature-sub">⚓ Tu Nakama, siempre ⚓</p>
+      </div>
+
+    </div>
+
+    <!-- Wax seal -->
+    <div class="seal">
+      <span style="font-size:22px;">🏴‍☠️</span>
+      <span class="seal-text">AMOR<br>ETERNO</span>
+    </div>
+
+  </div>
+<p style="position: relative; z-index: 2; text-align: center; margin-top: 64px"><a href="Pagina.dc.html" style="display: inline-block; background: #d4a843; color: #2c1a0e; font-weight: 600; font-size: 18px; text-decoration: none; padding: 14px 30px; border-radius: 6px">Volver al barco</a></p></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":2465}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const e = ['⚓', '🌊', '⚔️', '💛', '✨', '🗺️', '💎', '🌸'];
+    return { flotan: Array.from({ length: 16 }, (_, i) => ({ e: e[i % 8], x: (i * 37) % 100 + '%', t: 14 + (i * 5) % 14 + 'px', d: 14 + (i * 7) % 12 + 's', r: -(i * 3) + 's' })) };
+  }
+}
+</script>
+</body>
+</html>
