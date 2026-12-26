@@ -30,6 +30,7 @@ export function ProveedorSesion({ children }) {
     estado,
     revisar,
     entrar: async (datos) => setUsuario((await api.entrar(datos)).usuario),
+    entrarConGoogle: async (credencial) => setUsuario((await api.entrarConGoogle(credencial)).usuario),
     registrar: async (datos) => setUsuario((await api.registrar(datos)).usuario),
     salir: async () => { await api.salir(); setUsuario(null); },
   }), [usuario, estado, revisar]);

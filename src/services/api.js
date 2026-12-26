@@ -33,7 +33,8 @@ async function pedir(ruta, { metodo = 'GET', datos } = {}) {
 export const api = {
   registrar: (datos) => pedir('/auth/registro', { metodo: 'POST', datos }),
   entrar: (datos) => pedir('/auth/entrar', { metodo: 'POST', datos }),
-  opciones: () => pedir('/auth/opciones'),
+  google: () => pedir('/auth/google'),
+  entrarConGoogle: (credencial) => pedir('/auth/google', { metodo: 'POST', datos: { credencial } }),
   yo: () => pedir('/auth/yo'),
   salir: () => pedir('/auth/salir', { metodo: 'POST' }),
   abrirCofre: (clave) => pedir('/cofre/abrir', { metodo: 'POST', datos: { clave } }),

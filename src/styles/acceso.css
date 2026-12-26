@@ -33,5 +33,6 @@
 
 .acceso-o { display: flex; align-items: center; gap: 12px; margin: 20px 0 10px; line-height: 1; }
 .acceso-o::before, .acceso-o::after { content: ''; flex: 1; border-top: 3px dashed #a8782a; }
-.boton-google { background: var(--papel); font: 700 21px/1.2 var(--charla); letter-spacing: 0; padding: 13px 10px; }
+.acceso-google[hidden] { display: none; }
+.acceso-google-boton { display: flex; justify-content: center; min-height: 44px; color-scheme: light; }
 .acceso-google .acceso-nota { margin-top: 14px; }

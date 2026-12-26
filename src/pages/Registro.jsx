@@ -38,7 +38,7 @@ export default function Registro() {
         <Campo etiqueta="Código de invitación" name="codigo" autoComplete="off" spellCheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value={datos.codigo} onChange={cambiar} error={campos.codigo} />
         <button type="submit" className="boton boton-ancho" disabled={enviando}>{enviando ? 'Preparando tu camarote…' : 'Unirme'}</button>
       </form>
-      <EntrarConGoogle nota="Usa el correo de tu invitación; no te pediremos el código." />
+      <EntrarConGoogle alFallar={setError} nota="Usa el correo de tu invitación; no te pediremos el código." />
       <p className="acceso-nota">Guardamos la fecha, la hora y el tipo de dispositivo de cada entrada. Solo los ve el capitán.</p>
       <p className="acceso-otro">¿Ya tienes cuenta? <Link to="/entrar">Entrar</Link></p>
     </Acceso>

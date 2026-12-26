@@ -13,8 +13,21 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
+// Google aparece solo por su botón oficial; ningún otro sitio puede ejecutar código aquí
+const GOOGLE = 'https://accounts.google.com/gsi/';
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${GOOGLE}client`,
+  `style-src 'self' 'unsafe-inline' ${GOOGLE}style`, // el botón de Google trae estilos dentro de la página
+  `connect-src 'self' ${GOOGLE}`,
+  `frame-src 'self' ${GOOGLE} https://www.youtube-nocookie.com`,
+  "img-src 'self' data: blob:",
+  "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'",
+].join('; ');
+
 const CABECERAS = {
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy': CSP,
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups', // deja que la ventana de Google responda
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
